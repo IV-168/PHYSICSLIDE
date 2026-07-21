@@ -1,1 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>당곡고등학교 - 역학과 에너지 발표</title>
+    
+    <!-- 💡 수학/물리 공식을 예쁘게 보여주기 위한 MathJax 라이브러리 추가 -->
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']]
+        }
+      };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
+    <style>
+        body {
+            font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 80%;
+            max-width: 800px;
+            height: 60vh;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            padding: 40px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .slide {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .slide.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1, h2 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        p, li {
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        .controls {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 5px;
+            background-color: #3498db;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        button:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+        /* 시뮬레이션 관련 스타일 */
+        .simulation-box {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .energy-bar-container {
+            width: 100%;
+            background-color: #ddd;
+            border-radius: 5px;
+            margin: 10px 0;
+            height: 30px;
+            position: relative;
+        }
+        .energy-bar {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 0.2s ease-out;
+        }
+        .potential { background-color: #e74c3c; width: 100%; }
+        .kinetic { background-color: #3498db; width: 0%; }
+        .total { background-color: #2ecc71; width: 100%; }
+        
+        .slider-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+        input[type="range"] {
+            width: 80%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- 슬라이드 1: 제목 -->
+        <div class="slide active" id="slide1">
+            <h1>역학과 에너지 🚀</h1>
+            <h2 style="color: #7f8c8d;">당곡고등학교 물리학 발표</h2>
+            <p style="text-align: center;">세상을 움직이는 힘과 에너지의 보존에 대해 알아봅시다.</p>
+        </div>
+
+        <!-- 슬라이드 2: 핵심 개념 -->
+        <div class="slide" id="slide2">
+            <h2>기본 개념 알아보기</h2>
+            <ul>
+                <li><strong>일(Work):</strong> 물체에 힘을 가하여 힘의 방향으로 이동시킨 거리 ($W = F \cdot s$)</li>
+                <li><strong>운동 에너지($E_k$):</strong> 운동하는 물체가 가지는 에너지 ($E_k = \frac{1}{2}mv^2$)</li>
+                <li><strong>퍼텐셜 에너지($E_p$):</strong> 물체의 위치에 따라 저장되는 에너지 (중력 퍼텐셜 에너지 = $mgh$)</li>
+            </ul>
+        </div>
+
+        <!-- 슬라이드 3: 상호작용 시뮬레이션 -->
+        <div class="slide" id="slide3">
+            <h2>역학적 에너지 보존 시뮬레이션</h2>
+            <p style="font-size: 1rem;">공을 높은 곳에서 떨어뜨릴 때, 높이(h)에 따른 에너지 변화를 관찰해 보세요. (공기 저항 무시)</p>
+            
+            <div class="simulation-box">
+                <div>위치 에너지 (퍼텐셜 에너지)</div>
+                <div class="energy-bar-container"><div class="energy-bar potential" id="bar-potential"></div></div>
+                
+                <div>운동 에너지</div>
+                <div class="energy-bar-container"><div class="energy-bar kinetic" id="bar-kinetic"></div></div>
+                
+                <div>총 역학적 에너지</div>
+                <div class="energy-bar-container"><div class="energy-bar total"></div></div>
+
+                <div class="slider-container">
+                    <label for="heightSlider">현재 높이 조절: </label>
+                    <input type="range" id="heightSlider" min="0" max="100" value="100" oninput="updateEnergy()">
+                    <span id="heightValue">100</span>m
+                </div>
+            </div>
+        </div>
+
+        <!-- 슬라이드 4: 탐구 과제 -->
+        <div class="slide" id="slide4">
+            <h2>당곡고 학생들을 위한 탐구 과제 💡</h2>
+            <p>앞의 시뮬레이션에서는 '공기 저항과 마찰'을 무시했습니다.</p>
+            <ul>
+                <li><strong>질문 1:</strong> 만약 현실 세계처럼 마찰력이 존재한다면, 총 역학적 에너지는 어떻게 될까요?</li>
+                <li><strong>질문 2:</strong> 롤러코스터나 진자 운동 등 실생활에서 역학적 에너지 보존 (또는 전환)이 일어나는 또 다른 예시는 무엇이 있을까요?</li>
+            </ul>
+            <p style="text-align: center; color: #e67e22;">스스로 생각하고 탐구하여 발표를 더 풍성하게 만들어 보세요!</p>
+        </div>
+    </div>
+
+    <!-- 컨트롤 버튼 -->
+    <div class="controls">
+        <button id="prevBtn" onclick="changeSlide(-1)" disabled>이전 슬라이드</button>
+        <button id="nextBtn" onclick="changeSlide(1)">다음 슬라이드</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function changeSlide(direction) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide += direction;
+            
+            // 버튼 활성화/비활성화 처리
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === slides.length - 1;
+            
+            slides[currentSlide].classList.add('active');
+        }
+
+        // 시뮬레이션 에너지 업데이트 함수
+        function updateEnergy() {
+            const height = document.getElementById('heightSlider').value;
+            document.getElementById('heightValue').innerText = height;
+            
+            // 전체 에너지를 100으로 가정
+            // 높이가 낮아질수록 위치 에너지는 감소, 운동 에너지는 증가
+            const potentialEnergy = height;
+            const kineticEnergy = 100 - height;
+            
+            document.getElementById('bar-potential').style.width = potentialEnergy + '%';
+            document.getElementById('bar-kinetic').style.width = kineticEnergy + '%';
+        }
+    </script>
+</body>
+</html>
