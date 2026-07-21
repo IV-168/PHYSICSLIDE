@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>당곡고등학교 - 역학과 에너지 발표</title>
     
-    <!-- 💡 수학/물리 공식을 예쁘게 보여주기 위한 MathJax 라이브러리 추가 -->
+    <!-- 💡 수학/물리 공식을 예쁘게 보여주기 위한 MathJax 라이브러리 -->
     <script>
       window.MathJax = {
         tex: {
@@ -31,8 +31,8 @@
         }
         .slide-container {
             width: 80%;
-            max-width: 800px;
-            height: 60vh;
+            max-width: 850px;
+            height: 75vh;
             background: white;
             border-radius: 15px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
@@ -57,10 +57,29 @@
         h1, h2 {
             color: #2c3e50;
             text-align: center;
+            margin-top: 0;
         }
-        p, li {
-            font-size: 1.2rem;
+        p {
+            font-size: 1.1rem;
             line-height: 1.6;
+        }
+        .concept-list > li {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .concept-note {
+            font-size: 0.95rem;
+            color: #555;
+            margin-top: 5px;
+            background: #f8f9fa;
+            padding: 10px;
+            border-left: 4px solid #3498db;
+            border-radius: 4px;
+            list-style-type: none;
+        }
+        .concept-note li {
+            margin-bottom: 4px;
         }
         .controls {
             margin-top: 30px;
@@ -89,31 +108,39 @@
             background: #ecf0f1;
             padding: 20px;
             border-radius: 10px;
-            margin-top: 20px;
+            margin-top: 15px;
         }
         .energy-bar-container {
             width: 100%;
             background-color: #ddd;
             border-radius: 5px;
-            margin: 10px 0;
-            height: 30px;
+            margin: 5px 0 15px 0;
+            height: 25px;
             position: relative;
         }
         .energy-bar {
             height: 100%;
             border-radius: 5px;
-            transition: width 0.2s ease-out;
+            transition: width 0.1s linear;
         }
         .potential { background-color: #e74c3c; width: 100%; }
         .kinetic { background-color: #3498db; width: 0%; }
         .total { background-color: #2ecc71; width: 100%; }
         
         .slider-container {
-            margin-top: 20px;
             text-align: center;
+            margin-top: 10px;
         }
         input[type="range"] {
-            width: 80%;
+            width: 90%;
+            cursor: pointer;
+        }
+        /* 마지막 슬라이드용 스타일 */
+        .end-text {
+            font-size: 5rem;
+            color: #2c3e50;
+            text-align: center;
+            margin-top: 15vh;
         }
     </style>
 </head>
@@ -128,47 +155,117 @@
         </div>
 
         <!-- 슬라이드 2: 핵심 개념 -->
-        <div class="slide" id="slide2">
+        <div class="slide" id="slide2" style="overflow-y: auto; height: 100%;">
             <h2>기본 개념 알아보기</h2>
-            <ul>
-                <li><strong>일(Work):</strong> 물체에 힘을 가하여 힘의 방향으로 이동시킨 거리 ($W = F \cdot s$)</li>
-                <li><strong>운동 에너지($E_k$):</strong> 운동하는 물체가 가지는 에너지 ($E_k = \frac{1}{2}mv^2$)</li>
-                <li><strong>퍼텐셜 에너지($E_p$):</strong> 물체의 위치에 따라 저장되는 에너지 (중력 퍼텐셜 에너지 = $mgh$)</li>
+            <ul class="concept-list">
+                <li>
+                    <strong>일(Work):</strong> 물체에 힘을 가하여 힘의 방향으로 이동시킨 거리 ($W = F \cdot s$)
+                    <ul class="concept-note">
+                        <li>$W$ (Work): <strong>일</strong> (단위: $\text{J}$, 줄)</li>
+                        <li>$F$ (Force): <strong>힘</strong> (단위: $\text{N}$, 뉴턴)</li>
+                        <li>$s$ (Shift/Displacement): <strong>이동 거리</strong> (단위: $\text{m}$, 미터)</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>운동 에너지($E_k$):</strong> 운동하는 물체가 가지는 에너지 ($E_k = \frac{1}{2}mv^2$)
+                    <ul class="concept-note">
+                        <li>$m$ (Mass): <strong>질량</strong> (단위: $\text{kg}$, 킬로그램)</li>
+                        <li>$v$ (Velocity): <strong>속력</strong> (단위: $\text{m/s}$, 미터 퍼 초)</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>퍼텐셜 에너지($E_p$):</strong> 물체의 위치에 따라 저장되는 에너지 ($E_p = mgh$)
+                    <ul class="concept-note">
+                        <li>$m$ (Mass): <strong>질량</strong> (단위: $\text{kg}$)</li>
+                        <li>$g$ (Gravity): <strong>중력 가속도</strong> (지구 표면 근처에서 약 $9.8 \text{m/s}^2$)</li>
+                        <li>$h$ (Height): 기준면으로부터의 <strong>높이</strong> (단위: $\text{m}$)</li>
+                    </ul>
+                </li>
+                <li><strong>역학적 에너지 보존:</strong> 마찰이나 공기 저항이 없을 때, 물체의 역학적 에너지($E_k + E_p$)는 항상 일정하다.</li>
             </ul>
         </div>
 
-        <!-- 슬라이드 3: 상호작용 시뮬레이션 -->
+        <!-- 슬라이드 3: 자유 낙하 시뮬레이션 -->
         <div class="slide" id="slide3">
-            <h2>역학적 에너지 보존 시뮬레이션</h2>
-            <p style="font-size: 1rem;">공을 높은 곳에서 떨어뜨릴 때, 높이(h)에 따른 에너지 변화를 관찰해 보세요. (공기 저항 무시)</p>
+            <h2>1. 자유 낙하 운동 🍎</h2>
+            <p style="font-size: 1rem;">가장 단순한 형태입니다. 공을 떨어뜨릴 때의 에너지 변화를 관찰해 보세요.</p>
             
             <div class="simulation-box">
-                <div>위치 에너지 (퍼텐셜 에너지)</div>
+                <div style="font-weight: bold; font-size: 0.9rem;">위치 에너지 ($E_p = mgh$)</div>
                 <div class="energy-bar-container"><div class="energy-bar potential" id="bar-potential"></div></div>
                 
-                <div>운동 에너지</div>
+                <div style="font-weight: bold; font-size: 0.9rem;">운동 에너지 ($E_k = \frac{1}{2}mv^2$)</div>
                 <div class="energy-bar-container"><div class="energy-bar kinetic" id="bar-kinetic"></div></div>
                 
-                <div>총 역학적 에너지</div>
-                <div class="energy-bar-container"><div class="energy-bar total"></div></div>
-
                 <div class="slider-container">
-                    <label for="heightSlider">현재 높이 조절: </label>
-                    <input type="range" id="heightSlider" min="0" max="100" value="100" oninput="updateEnergy()">
-                    <span id="heightValue">100</span>m
+                    <label for="heightSlider">높이 조절: </label>
+                    <input type="range" id="heightSlider" min="0" max="100" value="100" oninput="updateFreeFall()">
                 </div>
             </div>
         </div>
 
-        <!-- 슬라이드 4: 탐구 과제 -->
+        <!-- 슬라이드 4: 롤러코스터 시뮬레이션 -->
         <div class="slide" id="slide4">
-            <h2>당곡고 학생들을 위한 탐구 과제 💡</h2>
-            <p>앞의 시뮬레이션에서는 '공기 저항과 마찰'을 무시했습니다.</p>
-            <ul>
-                <li><strong>질문 1:</strong> 만약 현실 세계처럼 마찰력이 존재한다면, 총 역학적 에너지는 어떻게 될까요?</li>
-                <li><strong>질문 2:</strong> 롤러코스터나 진자 운동 등 실생활에서 역학적 에너지 보존 (또는 전환)이 일어나는 또 다른 예시는 무엇이 있을까요?</li>
-            </ul>
-            <p style="text-align: center; color: #e67e22;">스스로 생각하고 탐구하여 발표를 더 풍성하게 만들어 보세요!</p>
+            <h2>2. 롤러코스터 운동 🎢</h2>
+            <p style="font-size: 1rem;">복잡한 경로에서도 역학적 에너지는 보존됩니다.</p>
+            
+            <div class="simulation-box" style="padding: 10px 20px;">
+                <svg viewBox="-5 -10 110 120" style="width: 100%; height: 120px; background: #e0f7fa; border-radius: 5px; border: 1px solid #bdc3c7;">
+                    <path id="coaster-track" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linecap="round"/>
+                    <circle id="coaster-cart" cx="0" cy="0" r="4" fill="#e74c3c" />
+                </svg>
+                
+                <div class="slider-container">
+                    <input type="range" id="coasterSlider" min="0" max="100" value="0" oninput="updateCoaster()">
+                </div>
+
+                <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                    <div style="width: 48%;">
+                        <div style="font-weight: bold; font-size: 0.8rem;">위치 에너지</div>
+                        <div class="energy-bar-container" style="height: 15px;"><div class="energy-bar potential" id="coaster-bar-potential"></div></div>
+                    </div>
+                    <div style="width: 48%;">
+                        <div style="font-weight: bold; font-size: 0.8rem;">운동 에너지</div>
+                        <div class="energy-bar-container" style="height: 15px;"><div class="energy-bar kinetic" id="coaster-bar-kinetic"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 슬라이드 5: 포물선 운동 시뮬레이션 -->
+        <div class="slide" id="slide5">
+            <h2>3. 포물선 운동 ⚾</h2>
+            <p style="font-size: 1rem;">공을 비스듬히 던졌을 때의 경로입니다. <strong>최고점에서의 운동 에너지</strong>를 유심히 관찰하세요!</p>
+            
+            <div class="simulation-box" style="padding: 10px 20px;">
+                <svg viewBox="-5 -10 110 120" style="width: 100%; height: 120px; background: #fdf5e6; border-radius: 5px; border: 1px solid #bdc3c7;">
+                    <line x1="-5" y1="100" x2="110" y2="100" stroke="#7f8c8d" stroke-width="2" />
+                    <path id="projectile-track" fill="none" stroke="#34495e" stroke-width="2" stroke-dasharray="4" />
+                    <circle id="proj-ball" cx="0" cy="100" r="4" fill="#2980b9" />
+                </svg>
+                
+                <div class="slider-container">
+                    <input type="range" id="projectileSlider" min="0" max="100" value="0" oninput="updateProjectile()">
+                    <div style="font-size: 0.8rem; color: #555;">수평 위치(x축) 이동</div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                    <div style="width: 48%;">
+                        <div style="font-weight: bold; font-size: 0.8rem;">위치 에너지 (수직 높이)</div>
+                        <div class="energy-bar-container" style="height: 15px;"><div class="energy-bar potential" id="proj-bar-potential"></div></div>
+                    </div>
+                    <div style="width: 48%;">
+                        <div style="font-weight: bold; font-size: 0.8rem;">운동 에너지 (수평+수직 속력)</div>
+                        <div class="energy-bar-container" style="height: 15px;"><div class="energy-bar kinetic" id="proj-bar-kinetic"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 슬라이드 6: 마무리 -->
+        <div class="slide" id="slide6">
+            <h1 class="end-text">끝.</h1>
+            <p style="text-align: center; color: #7f8c8d; margin-top: 20px;">발표를 들어주셔서 감사합니다.</p>
         </div>
     </div>
 
@@ -179,6 +276,7 @@
     </div>
 
     <script>
+        // === 슬라이드 제어 ===
         let currentSlide = 0;
         const slides = document.querySelectorAll('.slide');
         
@@ -186,26 +284,71 @@
             slides[currentSlide].classList.remove('active');
             currentSlide += direction;
             
-            // 버튼 활성화/비활성화 처리
             document.getElementById('prevBtn').disabled = currentSlide === 0;
             document.getElementById('nextBtn').disabled = currentSlide === slides.length - 1;
             
             slides[currentSlide].classList.add('active');
         }
 
-        // 시뮬레이션 에너지 업데이트 함수
-        function updateEnergy() {
+        // === 1. 자유 낙하 시뮬레이션 ===
+        function updateFreeFall() {
             const height = document.getElementById('heightSlider').value;
-            document.getElementById('heightValue').innerText = height;
-            
-            // 전체 에너지를 100으로 가정
-            // 높이가 낮아질수록 위치 에너지는 감소, 운동 에너지는 증가
-            const potentialEnergy = height;
-            const kineticEnergy = 100 - height;
-            
-            document.getElementById('bar-potential').style.width = potentialEnergy + '%';
-            document.getElementById('bar-kinetic').style.width = kineticEnergy + '%';
+            document.getElementById('bar-potential').style.width = height + '%';
+            document.getElementById('bar-kinetic').style.width = (100 - height) + '%';
         }
+
+        // === 2. 롤러코스터 시뮬레이션 ===
+        function getCoasterHeight(x) {
+            return 50 + 30 * Math.cos(x * Math.PI / 30) + 20 * Math.cos(x * Math.PI / 60);
+        }
+
+        function initCoaster() {
+            let pathD = "M 0 " + (100 - getCoasterHeight(0));
+            for(let i = 1; i <= 100; i++) {
+                pathD += " L " + i + " " + (100 - getCoasterHeight(i));
+            }
+            document.getElementById('coaster-track').setAttribute('d', pathD);
+            updateCoaster();
+        }
+
+        function updateCoaster() {
+            const x = document.getElementById('coasterSlider').value;
+            const h = getCoasterHeight(x);
+            
+            document.getElementById('coaster-cart').setAttribute('cx', x);
+            document.getElementById('coaster-cart').setAttribute('cy', 100 - h);
+            
+            document.getElementById('coaster-bar-potential').style.width = h + '%';
+            document.getElementById('coaster-bar-kinetic').style.width = (100 - h) + '%';
+        }
+
+        // === 3. 포물선 운동 시뮬레이션 ===
+        function getProjectileHeight(x) {
+            return 80 * (1 - Math.pow(x - 50, 2) / 2500);
+        }
+
+        function initProjectile() {
+            let pathD = "M 0 100";
+            for(let i = 1; i <= 100; i++) {
+                pathD += " L " + i + " " + (100 - getProjectileHeight(i));
+            }
+            document.getElementById('projectile-track').setAttribute('d', pathD);
+            updateProjectile();
+        }
+
+        function updateProjectile() {
+            const x = document.getElementById('projectileSlider').value;
+            const h = getProjectileHeight(x);
+            
+            document.getElementById('proj-ball').setAttribute('cx', x);
+            document.getElementById('proj-ball').setAttribute('cy', 100 - h);
+            
+            document.getElementById('proj-bar-potential').style.width = h + '%';
+            document.getElementById('proj-bar-kinetic').style.width = (100 - h) + '%';
+        }
+
+        initCoaster();
+        initProjectile();
     </script>
 </body>
 </html>
